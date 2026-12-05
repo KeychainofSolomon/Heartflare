@@ -4,6 +4,9 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -59,11 +63,14 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import compose.icons.FontAwesomeIcons
+import compose.icons.fontawesomeicons.Regular
+import compose.icons.fontawesomeicons.regular.Heart
 import compose.icons.fontawesomeicons.Solid
 import compose.icons.fontawesomeicons.solid.CirclePlay
 import compose.icons.fontawesomeicons.solid.Copy
 import compose.icons.fontawesomeicons.solid.Download
 import compose.icons.fontawesomeicons.solid.EyeSlash
+import compose.icons.fontawesomeicons.solid.Heart
 import compose.icons.fontawesomeicons.solid.ShareNodes
 import dev.dimension.flare.common.SystemUtils
 import dev.dimension.flare.compose.ui.Res
@@ -564,7 +571,10 @@ private fun StatusMediaItem(
     var isMenuExpanded by remember(media.url) {
         mutableStateOf(false)
     }
-    Box(modifier = modifier.border(Dp.Hairline, borderColor, shape)) {
+    val quickSave = mediaActionConfig?.quickSave?.takeIf { !hideSensitive && it.supports(media) }
+    val hoverSource = remember { MutableInteractionSource() }
+    val isHovered by hoverSource.collectIsHoveredAsState()
+    Box(modifier = modifier.border(Dp.Hairline, borderColor, shape).hoverable(hoverSource)) {
         CompositionLocalProvider(
             LocalTimelineAppearance provides
                 appearanceSettings.copy(
@@ -671,6 +681,32 @@ private fun StatusMediaItem(
         }
         if (overflowCount > 0) {
             AdaptiveGridOverflow(overflowCount, Modifier.matchParentSize())
+        }
+        if (quickSave != null && isHovered) {
+            val isSaved = quickSave.isSaved(post, media)
+            Box(
+                modifier =
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                        .size(32.dp)
+                        .clip(CircleShape)
+                        .background(Color.Black.copy(alpha = 0.65f))
+                        .pointerHoverIcon(PointerIcon.Hand)
+                        .clickable {
+                            quickSave.save(post, media)
+                        }.semantics {
+                            contentDescription = quickSave.label
+                        },
+                contentAlignment = Alignment.Center,
+            ) {
+                FAIcon(
+                    imageVector = if (isSaved) FontAwesomeIcons.Solid.Heart else FontAwesomeIcons.Regular.Heart,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                    tint = if (isSaved) Color(0xFFFF4D6D) else Color.White,
+                )
+            }
         }
     }
 }

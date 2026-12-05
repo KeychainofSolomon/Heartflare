@@ -7,6 +7,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import dev.dimension.flare.Res
 import dev.dimension.flare.common.DesktopDownloadManager
 import dev.dimension.flare.common.DesktopSaveDialog
+import dev.dimension.flare.common.HeartscapeQuickSave
 import dev.dimension.flare.common.MediaFileNamePolicy
 import dev.dimension.flare.media_download_started
 import dev.dimension.flare.media_save_fail
@@ -27,10 +28,15 @@ internal fun ProvideDesktopTimelineMediaActions(content: @Composable () -> Unit)
     val window = LocalComposeWindow.current
     val downloadManager = koinInject<DesktopDownloadManager>()
     val notification = koinInject<ComposeInAppNotification>()
+    val quickSave =
+        remember(scope, downloadManager) {
+            HeartscapeQuickSave.findLibrary()?.let { HeartscapeQuickSave(scope, downloadManager, it) }
+        }
     val config =
-        remember(scope, window, downloadManager, notification) {
+        remember(scope, window, downloadManager, notification, quickSave) {
             TimelineMediaActionConfig(
                 showShareImage = false,
+                quickSave = quickSave,
                 handler =
                     TimelineMediaActionHandler { post, media, action ->
                         when (action) {

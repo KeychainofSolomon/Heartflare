@@ -1,3 +1,14 @@
+# Heartflare
+
+Heartflare is a personal copy of [Flare](https://github.com/flaresocialapp/Flare) with one addition:
+on the desktop app, hovering over a picture in a post shows a heart. Clicking it saves the picture
+(with who posted it, the post's hashtags and a link back) into the Heartscape picture library.
+
+Everything else is Flare, by its original authors, under the same AGPL-3.0 licence. The original
+read-me follows.
+
+---
+
 # Flare
 [![license](https://img.shields.io/github/license/flaresocialapp/Flare)](https://github.com/flaresocialapp/Flare/blob/master/LICENSE)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/flaresocialapp/Flare)

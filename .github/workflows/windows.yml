@@ -1,0 +1,42 @@
+name: Build Heartflare for Windows
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows app
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      JAVA_TOOL_OPTIONS: -Djava.awt.headless=true
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          distribution: jetbrains
+          java-version: 25
+          cache: gradle
+      - name: Build the app folder
+        run: ./gradlew :desktopApp:createReleaseDistributable -x ktlintCheck --stacktrace
+      - name: Show what was built
+        shell: pwsh
+        run: Get-ChildItem desktopApp/build/compose/binaries -Depth 3 | Select-Object FullName
+      - name: Upload the app
+        uses: actions/upload-artifact@v7
+        with:
+          name: Heartflare-Windows
+          path: desktopApp/build/compose/binaries/main-release/app/
+          if-no-files-found: error
