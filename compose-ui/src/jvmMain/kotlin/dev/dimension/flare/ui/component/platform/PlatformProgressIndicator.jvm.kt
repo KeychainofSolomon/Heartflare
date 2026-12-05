@@ -1,5 +1,8 @@
 package dev.dimension.flare.ui.component.platform
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.unit.dp
+import dev.dimension.flare.ui.component.TurningLotus
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -49,8 +52,9 @@ internal actual fun PlatformCircularProgressIndicator(
     modifier: Modifier,
     color: Color?,
 ) {
-    ProgressRing(
-        modifier = modifier,
-        color = color ?: FluentTheme.colors.fillAccent.default,
+    // Heartflare: a slowly turning lotus instead of the Windows ring.
+    TurningLotus(
+        modifier = modifier.size(32.dp),
+        color = color ?: FluentTheme.colors.text.text.primary,
     )
 }

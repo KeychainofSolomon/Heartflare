@@ -704,7 +704,7 @@ private fun StatusMediaItem(
                     imageVector = if (isSaved) FontAwesomeIcons.Solid.Heart else FontAwesomeIcons.Regular.Heart,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = if (isSaved) Color(0xFFFF4D6D) else Color.White,
+                    tint = Color.White,
                 )
             }
         }

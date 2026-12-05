@@ -153,7 +153,7 @@ internal fun DeckTimelineScreen(
                                         if (!FluentTheme.colors.darkMode) {
                                             FluentTheme.colors.background.layer.default
                                         } else {
-                                            FluentTheme.colors.background.mica.base
+                                            dev.dimension.flare.ui.theme.HeartflareBlack
                                         },
                                     ).blur(32.dp),
                         )

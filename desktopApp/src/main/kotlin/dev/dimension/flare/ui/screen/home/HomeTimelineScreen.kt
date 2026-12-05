@@ -336,7 +336,7 @@ internal fun HomeTimelineScreen(
                                                 ) {
                                                     FluentTheme.colors.background.layer.default
                                                 } else {
-                                                    FluentTheme.colors.background.mica.base
+                                                    dev.dimension.flare.ui.theme.HeartflareBlack
                                                 },
                                             ),
                                 )

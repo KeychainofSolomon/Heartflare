@@ -191,7 +191,7 @@ private fun ProfileLoadingScreen(onBack: () -> Unit) {
 
 @Composable
 private fun profileHeaderBackground(bigScreen: Boolean): Color =
-    if (bigScreen) Color.Transparent else FluentTheme.colors.background.solid.base
+    if (bigScreen) Color.Transparent else dev.dimension.flare.ui.theme.HeartflareBlack
 
 @Composable
 private fun profileWithUserNameAndHostPresenter(

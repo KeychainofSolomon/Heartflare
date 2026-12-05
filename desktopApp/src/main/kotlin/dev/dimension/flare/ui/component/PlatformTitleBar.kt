@@ -33,7 +33,7 @@ internal fun FrameWindowScope.PlatformTitleBar(
                     colors =
                         LocalTitleBarStyle.current.colors.copy(
                             background =
-                                FluentTheme.colors.background.mica.base
+                                dev.dimension.flare.ui.theme.HeartflareBlack
                                     .copy(alpha = 0f),
                             inactiveBackground = Color.Transparent,
                         ),

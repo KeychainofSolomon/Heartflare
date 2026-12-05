@@ -120,7 +120,7 @@ internal fun ShareCardPreviewFrame(
     Box(
         modifier =
             modifier
-                .background(FluentTheme.colors.background.mica.base),
+                .background(dev.dimension.flare.ui.theme.HeartflareBlack),
     ) {
         when (previewStyle) {
             SharePreviewStyle.Card -> {

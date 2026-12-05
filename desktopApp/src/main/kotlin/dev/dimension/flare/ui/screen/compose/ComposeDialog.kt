@@ -793,7 +793,7 @@ fun ComposeDialog(
                             CompositionLocalProvider(
                                 LocalStatusBackgroundColor provides
                                     FluentTheme.colors.background.layer.default
-                                        .compositeOver(FluentTheme.colors.background.mica.base),
+                                        .compositeOver(dev.dimension.flare.ui.theme.HeartflareBlack),
                                 LocalTimelineAppearance provides
                                     LocalTimelineAppearance.current.copy(
                                         showMedia = false,

@@ -462,7 +462,7 @@ internal fun SessionChallengeWebViewDialog(
             modifier =
                 Modifier
                     .fillMaxSize()
-                    .background(FluentTheme.colors.background.solid.base)
+                    .background(dev.dimension.flare.ui.theme.HeartflareBlack)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,

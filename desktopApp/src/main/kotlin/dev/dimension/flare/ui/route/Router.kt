@@ -231,7 +231,7 @@ internal fun Router(
                                 modifier =
                                     Modifier
                                         .fillMaxSize()
-                                        .background(FluentTheme.colors.background.solid.base),
+                                        .background(dev.dimension.flare.ui.theme.HeartflareBlack),
                             ) {
                                 it.Content()
                             }
@@ -1021,7 +1021,7 @@ internal fun Router(
                                     modifier =
                                         Modifier
                                             .fillMaxSize()
-                                            .background(FluentTheme.colors.background.solid.base),
+                                            .background(dev.dimension.flare.ui.theme.HeartflareBlack),
                                 )
                             },
                         ),
@@ -1082,7 +1082,7 @@ internal fun Router(
                                     modifier =
                                         Modifier
                                             .fillMaxSize()
-                                            .background(FluentTheme.colors.background.solid.base),
+                                            .background(dev.dimension.flare.ui.theme.HeartflareBlack),
                                 )
                             },
                         ),
@@ -1310,7 +1310,7 @@ internal fun Router(
                                     modifier =
                                         Modifier
                                             .fillMaxSize()
-                                            .background(FluentTheme.colors.background.solid.base),
+                                            .background(dev.dimension.flare.ui.theme.HeartflareBlack),
                                 )
                             },
                         ),

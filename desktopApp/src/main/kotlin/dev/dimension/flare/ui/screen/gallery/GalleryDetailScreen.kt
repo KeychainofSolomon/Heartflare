@@ -277,7 +277,7 @@ private fun GalleryImagePane(
     Box(
         modifier =
             modifier
-                .background(FluentTheme.colors.background.solid.base)
+                .background(dev.dimension.flare.ui.theme.HeartflareBlack)
                 .clipToBounds(),
     ) {
         when {

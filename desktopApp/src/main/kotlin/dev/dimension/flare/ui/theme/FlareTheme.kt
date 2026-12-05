@@ -74,7 +74,8 @@ internal fun FlareTheme(
     isDarkTheme: Boolean = isDarkTheme(),
     content: @Composable () -> Unit,
 ) {
-    val accentColor = systemAccentColor() ?: Color(0xFF00F5F0)
+    // Heartflare: black and white only. No accent colour, always dark.
+    val accentColor = Color.White
     FluentTheme(
         compactMode = false,
         colors =
@@ -108,7 +109,7 @@ internal fun FlareTheme(
             Box(
                 modifier =
                     Modifier
-                        .background(FluentTheme.colors.background.mica.base),
+                        .background(dev.dimension.flare.ui.theme.HeartflareBlack),
             ) {
                 content.invoke()
             }
@@ -370,9 +371,10 @@ private class FluentIndication(
 }
 
 @Composable
-private fun isDarkTheme(): Boolean =
-    LocalGlobalAppearance.current.theme == Theme.DARK ||
-        (LocalGlobalAppearance.current.theme == Theme.SYSTEM && isSystemInDarkMode())
+private fun isDarkTheme(): Boolean = true
+
+/** Heartflare: the one background colour. */
+internal val HeartflareBlack: Color = Color(0xFF000000)
 
 @Composable
 internal fun ProvideThemeSettings(content: @Composable () -> Unit) {

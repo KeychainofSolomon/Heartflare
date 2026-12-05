@@ -1,5 +1,6 @@
 package dev.dimension.flare.ui.component.status
 
+import dev.dimension.flare.ui.component.LotusRosette
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -224,11 +225,18 @@ public fun ListEmptyView(
         verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        FAIcon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.size(48.dp),
-        )
+        // Heartflare: the icon sits in the heart of a lotus.
+        Box(contentAlignment = Alignment.Center) {
+            LotusRosette(
+                modifier = Modifier.size(120.dp),
+                color = PlatformContentColor.current.copy(alpha = 0.45f),
+            )
+            FAIcon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(14.dp),
+            )
+        }
         PlatformText(
             text = text,
             modifier = Modifier.padding(16.dp),

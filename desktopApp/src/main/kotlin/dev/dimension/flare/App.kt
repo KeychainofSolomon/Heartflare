@@ -129,7 +129,7 @@ internal fun WindowScope.FlareApp(backButtonState: NavigationBackButtonState) {
                 modifier =
                     Modifier
                         .background(
-                            FluentTheme.colors.background.mica.base,
+                            dev.dimension.flare.ui.theme.HeartflareBlack,
                         ).fillMaxHeight()
                         .width(72.dp)
                         .verticalScroll(rememberScrollState())
@@ -499,7 +499,7 @@ internal fun WindowScope.FlareApp(backButtonState: NavigationBackButtonState) {
             ) {
                 Layer(
                     modifier = Modifier.fillMaxSize(),
-                    color = FluentTheme.colors.background.mica.base,
+                    color = dev.dimension.flare.ui.theme.HeartflareBlack,
                     shape = RoundedCornerShape(0),
                     border = null,
                 ) {

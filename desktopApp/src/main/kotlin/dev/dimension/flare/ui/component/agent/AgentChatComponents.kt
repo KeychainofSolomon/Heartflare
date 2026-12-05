@@ -122,7 +122,7 @@ internal fun AgentChatScaffold(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(FluentTheme.colors.background.solid.base),
+                .background(dev.dimension.flare.ui.theme.HeartflareBlack),
     ) {
         AgentChatMessageList(
             messages = messages,
@@ -453,7 +453,7 @@ private fun AgentPostCard(
         CompositionLocalProvider(
             LocalStatusBackgroundColor provides
                 FluentTheme.colors.background.layer.default
-                    .compositeOver(FluentTheme.colors.background.mica.base),
+                    .compositeOver(dev.dimension.flare.ui.theme.HeartflareBlack),
             LocalTimelineAppearance provides
                 LocalTimelineAppearance.current.copy(
                     showMedia = false,
